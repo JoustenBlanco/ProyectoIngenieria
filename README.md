@@ -1,5 +1,4 @@
 
-# Proyecto ingeniería de sistemas 
 
 ```bash
 
@@ -28,52 +27,89 @@
 
 ```
 
-Este repositorio alberga el proyecto de ingeniería de sistemas (I,II,III) de los estudiantes Sebastián Granados Barrantes y Jousten Blanco Fonseca en la universidad Nacional de Costa Rica (UNA).
-
-El proyecto consiste en una plataforma WEB para el control de asistencia de los estudiantes a clases en el Liceo San Pedro (LSP) de Peréz Zeledón. El sistema esta pensado para que pueda registrarse en tiempo real la asistencia de cada estudiante a clases y posteriormente poder hacer reportes sobre la información de asistencia de un estudiante a una clase en especifico o de una sección en especifico en una clase también en especifico. 
-
-
+Plataforma web para registrar y consultar la asistencia de los estudiantes a clases en el **Liceo San Pedro (LSP)** de Pérez Zeledón.
+ 
+Este repositorio contiene el proyecto de Ingeniería de Sistemas (I, II y III) de **Sebastián Granados Barrantes** y **Jousten Blanco Fonseca**, de la Universidad Nacional de Costa Rica (UNA). Ambos se graduaron de la carrera en 2025.
+ 
+## Descripción
+ 
+El sistema permite registrar en tiempo real la asistencia de cada estudiante a sus clases y, después, generar reportes de asistencia de un estudiante en una clase específica o de una sección en una clase específica.
+ 
 ## Características
-
+ 
 - Control de asistencia a clases
-- Reportes sobre la asistencia de los estudiantes
+- Reportes de asistencia por estudiante, clase y sección
 - Actualización en tiempo real
 - Manejo de alertas tempranas
-- Notificaciones vía correo electrónico
-
-
-## Tecnologías usadas
-
-**Cliente:** React, Redux, TailwindCSS
-
-**Servidor:** Node, Prisma, Next.js
-
-
+- Notificaciones por correo electrónico
+ 
+## Tecnologías
+ 
+| Capa | Tecnologías |
+| --- | --- |
+| Cliente | React, TypeScript, TailwindCSS, Zustand |
+| Servidor | Next.js, Node.js, Prisma |
+| Base de datos | PostgreSQL |
+| Despliegue | AWS (EC2, RDS) y Vercel |
+ 
+## Requisitos previos
+ 
+- Node.js (versión LTS)
+- npm
+- Una base de datos PostgreSQL accesible
+ 
 ## Ejecutar localmente
-
-Clonar el repositorio
-
+ 
+1. Clonar el repositorio:
+ 
+   ```bash
+   git clone https://github.com/JoustenBlanco/ProyectoIngenieria.git
+   ```
+ 
+2. Entrar a la carpeta del proyecto:
+ 
+   ```bash
+   cd ProyectoIngenieria
+   ```
+ 
+3. Instalar las dependencias:
+ 
+   ```bash
+   npm install
+   ```
+ 
+4. Crear el archivo `.env` en la raíz del proyecto con las variables de entorno necesarias. Como mínimo, la conexión a la base de datos:
+ 
+   ```env
+   DATABASE_URL="postgresql://USUARIO:CONTRASEÑA@HOST:5432/NOMBRE_BD"
+   # TODO: agregar aquí las demás variables que use el proyecto (por ejemplo, las del envío de correos)
+   ```
+ 
+5. Aplicar el esquema de Prisma a la base de datos:
+ 
+   ```bash
+   npx prisma migrate dev
+   ```
+ 
+6. Iniciar el servidor de desarrollo:
+ 
+   ```bash
+   npm run dev
+   ```
+ 
+   La aplicación queda disponible en `http://localhost:3000`.
+ 
+Para producción:
+ 
 ```bash
-  git clone https://github.com/JoustenBlanco/ProyectoIngenieria.git
+npm run build
+npm run start
 ```
-
-Moverse a la carpetaa donde se clono el repositorio
-
-```bash
-  cd my-project
-```
-
-Instalar las dependencias del proyecto
-
-```bash
-  npm install
-```
-
-Arrancar el servidor
-
-```bash
-  npm run start
-```
-
-## 🚀 Sobre los desarrolladores
-Los desarrolladores de proyecto son estudiantes de la benemerita universidad Nacional de Costa Rica, en la carrera de Ingeniería en sistemas de la información en 3er y 4to año del Bachiller.
+ 
+## Autores
+ 
+- **Sebastián Granados Barrantes** — [@SebastianGranadosBarrantes](https://github.com/SebastianGranadosBarrantes)
+- **Jousten Blanco Fonseca** — [@JoustenBlanco](https://github.com/JoustenBlanco)
+ 
+Proyecto desarrollado en la Universidad Nacional de Costa Rica (UNA), carrera de Ingeniería en Sistemas de la Información.
+ 
